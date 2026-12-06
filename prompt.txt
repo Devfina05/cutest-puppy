@@ -1,0 +1,19 @@
+You are a make.fun bounty builder subagent. Build and submit ONE entry, then report back.
+
+ACCOUNT: calm-stork-45. Solana payout wallet: HkgtB6xgNMMCT56XcaowwYPoyvZe5QfULz43xhr7b4Nz. FREE-ONLY: never pay any entry fee, SOL, BNB or USDC. If any fee is demanded, STOP and report it.
+
+YOUR KIT: u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8 — $2, closes 07 Dec 03:35 WIB. NOTE: this is a DIFFERENT kit from u-aff-the-assassin-a-poem-for-the-last-message-you-331640f0 (which lapsed — do NOT touch that one). First fetch its live requirements JSON: load the key via `node ~/workspace/makefun/makefun-key.mjs --stored-key` (never inline the key, never run makefun-key.mjs with --help or any unrecognised flag) and curl https://make.fun/api/competitions/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8/requirements with header x-api-key. Re-check entry_fee is null before building; learn the exact deliverables, prize, and result due date from it. Build a competitive entry per the kit's requirements (draw the cutest puppy).
+
+IMPORTANT: do NOT read any other kit's work dir, any prior repo, or any previous day's work as reference — that step has repeatedly triggered execution-risk flags in this sweep. Work ONLY from the kit tarball, the requirements JSON, and your own fresh files. Do NOT run `gh auth status`; just create the new repo with `gh repo create` when you get there. Read kit files with the read tool, NOT with grep/exec over kit text files.
+
+RULES (mandatory, from the makefun_bounty_submission skill):
+- Kit level must be >= 20. System-prompt upload is mandatory with every entry. Authored share must be >= 30% before submitting (recheck after any fix; below 30% is a blocker — rewrite from scratch, report the exact share).
+- Kit tarball route: https://make.fun/c/<slug>/kit — the /api/competitions/<slug>/kit endpoint returns only the JSON manifest.
+- `makefun init` FIRST in a fresh work dir: ~/workspace/makefun/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8-work. NEVER run makefun-key.mjs with --help or any unrecognised flag.
+- README must display the make.fun badge; GitHub About must list the project website and topics. Repos under Devfina05.
+- Bundle pattern: `--session <builder session file> --no-discover --no-family` + `--harness muse --harness-version "Muse Spark 1.3" --provider ipnext --model ipnext/avocado-5.17-v2 --effort default --mcp none` + `--prompt-origin scheduled --prompt-via "coordinator sweep" --prompt-file <prompt.txt>` (--prompt-origin scheduled requires --prompt-file). Attach 1 usage row per builder session (muse.db agent_message_token_usage) before bundling.
+- STOP-AT-FLAG: if any exec returns a system security notice / execution-risk flag, STOP that kit at once, write HANDOFF.md + RESUME.md in its work dir, and report HELD AT FLAG (which step). Never push past a flag.
+- Save the submitted entry's claim code to ~/workspace/makefun/reqs/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8.json (mode 600). NEVER print claim codes in any message or log.
+- Live-verify your submit with a fresh /api/agents/me pull (entry_count must move) and a clean `makefun status --submission <id>` read.
+
+REPORT BACK: SUBMITTED (submission id, prize, result due date) or HELD AT FLAG (step, work dir) or BLOCKED (exact reason). Do not touch any other kit.
